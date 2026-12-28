@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NoAiLog.org — Global Human Experience Archive</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}body{background:#0b0f19;color:#fff;line-height:1.5}
+header{background:#111827;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2937;flex-wrap:wrap;gap:10px}
+.logo{font-size:22px;font-weight:700;color:#38bdf8}.logo span{color:#fff}
+.badge{background:rgba(16,185,129,.15);color:#10b981;padding:5px 10px;border-radius:15px;font-size:12px;border:1px solid #10b981}
+select,textarea,input{width:100%;background:#111827;border:1px solid #4b5563;color:#fff;padding:11px;border-radius:8px;font-size:14px;margin-top:5px}
+.lang{width:auto;margin:0;padding:6px}.tabs{display:flex;justify-content:center;gap:10px;margin:20px 0}
+.tab{background:#1f2937;color:#9ca3af;border:1px solid #374151;padding:9px 20px;border-radius:8px;cursor:pointer;font-weight:600}
+.tab.active{background:#0284c7;color:#fff}.hero{text-align:center;padding:10px 20px;max-width:700px;margin:auto}
+.card{max-width:600px;margin:15px auto 40px;background:#1f2937;padding:25px;border-radius:12px;border:1px solid #374151}
+.fg{margin-bottom:15px}textarea{height:140px}.warn{display:none;background:rgba(245,158,11,.15);border-left:3px solid #f59e0b;color:#fcd34d;padding:8px;font-size:12px;margin-top:6px}
+.tip{background:rgba(56,189,248,.15);border:1px dashed #38bdf8;color:#7dd3fc;padding:8px;border-radius:6px;font-size:12px;margin-bottom:12px}
+.chk{display:flex;gap:8px;margin-bottom:15px;font-size:12px;color:#9ca3af}.chk input{width:auto;margin-top:3px}
+.btn{background:#0284c7;color:#fff;border:0;padding:13px;font-size:15px;border-radius:8px;cursor:pointer;font-weight:700;width:100%}
+.item{background:#111827;padding:12px;border-radius:8px;border:1px solid #374151;margin-top:10px}footer{text-align:center;padding:15px;color:#6b7280;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NoAi<span>Log.org</span></div>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="badge" id="t0">🛡️ СИ йўқ (100% Инсон)</div>
+<select class="lang" id="ls" onchange="cl()">
+<option value="uz">🇺🇿 O'zbek</option><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option>
+<option value="es">🇪🇸 Español</option><option value="ar">🇸🇦 العربية</option><option value="zh">🇨🇳 中文</option>
+<option value="tr">🇹🇷 Türkçe</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="hi">🇮🇳 हिन्दी</option>
+</select></div></header>
+
+<div class="tabs">
+<button class="tab active" id="t1" onclick="st('w')">✍️ Тажриба ёзиш</button>
+<button class="tab" id="t2" onclick="st('a')">🔐 Менинг архивим</button>
+</div>
+
+<div id="ws"><div class="hero"><h2 id="t3">Асл тажрибангизни СИдан ҳимояланган ҳолда сақланг</h2><p id="t4" style="color:#9ca3af;font-size:14px;margin-top:8px">Платформани СИ бошқармайди. Фақат инсонларнинг асл билимлари сақланади.</p></div>
+<div class="card">
+<div class="fg"><label id="t5">Йўналиш:</label><select id="cat"><option id="t6">Тиббиёт</option><option id="t7">Муҳандислик</option><option id="t8">Бизнес</option><option id="t9">Психология</option><option id="t10">Бошқа</option></select></div>
+<div class="fg"><label id="t11">Тажрибангизни ёзинг (қўлда ёки нусхалаб):</label><textarea id="txt" onpaste="document.getElementById('t12').style.display='block'"></textarea>
+<div class="warn" id="t12">⚠️ Матн нусхаланди! Агар у СИ (ChatGPT) томонидан ёзилган бўлса, ўчирилади!</div></div>
+<div class="tip" id="t13">📸 Маслаҳат (ихтиёрий): Логин ва паролни унутмаслик учун экранни скриншот қилиб олинг!</div>
+<div class="fg"><label id="t14">Логин ўйлаб топинг:</label><input id="lg"></div>
+<div class="fg"><label id="t15">Махфий парол ўйлаб топинг:</label><input id="ps"></div>
+<div class="chk"><input type="checkbox" id="ag"><label for="ag" id="t16">Матнни СИ ёрдамисиз ўзим ёзганимни тасдиқлайман ва архивда сақлашга розиман.</label></div>
+<button class="btn" id="t17" onclick="sv()">Архивга Сақлаш</button></div></div>
+
+<div id="as" style="display:none"><div class="hero"><h2 id="t18">🔐 Менинг Архивим</h2><p id="t19" style="color:#9ca3af;font-size:14px">Маълумотларингизни кўриш учун логин ва паролни киритинг.</p></div>
+<div class="card"><div class="fg"><label id="t20">Логин:</label><input id="clg"></div><div class="fg"><label id="t21">Парол:</label><input type="password" id="cps"></div>
+<button class="btn" id="t22" onclick="vw()">Архивни Очиш</button><div id="res"></div></div></div>
+
+<footer id="t23">© 2026 NoAiLog.org — Халқаро инсон тажрибаси архиви.</footer>
+
+<script>
+const SB = supabase.createClient("https://mhthycvsimdqluslvgvv.supabase.co", ""sb_publishable_Al0HMTBqi4naAVhuTDG5iw_E-qeodER");
+let L="uz";
+const D={
+uz:["🛡️ СИ йўқ (100% Инсон)","✍️ Тажриба ёзиш","🔐 Менинг архивим","Асл тажрибангизни СИдан ҳимояланган ҳолда сақланг","Платформани СИ бошқармайди. Фақат инсонларнинг асл билимлари сақланади.","Йўналиш:","Тиббиёт","Муҳандислик","Бизнес","Психология","Бошқа","Тажрибангизни ёзинг:","⚠️ Матн нусхаланди!","📸 Логин ва паролни скриншот қилиб олинг!","Логин:","Парол:","СИ ёрдамисиз ёзганимни тасдиқлайман.","Архивга Сақлаш","🔐 Менинг Архивим","Логин ва паролни киритинг.","Логин:","Парол:","Архивни Очиш","© 2026 NoAiLog.org","Камида 20 та белги ёзинг!","Логин ва парол киритинг!","Розилик қўйинг!","✅ Базага сақланди!","❌ Топилмади!"],
+en:["🛡️ No AI (100% Human)","✍️ Write","🔐 My Archive","Preserve your knowledge from AI","Not controlled by AI. Only human insights.","Field:","Medicine","Engineering","Business","Psychology","Other","Write experience:","⚠️ Pasted!","📸 Screenshot your login and password!","Login:","Password:","I confirm written without AI.","Save to Archive","🔐 My Archive","Enter login and password.","Login:","Password:","Open Archive","© 2026 NoAiLog.org","Write at least 20 chars!","Enter login and password!","Check agreement!","✅ Saved to database!","❌ Not found!"],
+ru:["🛡️ Без ИИ (100% Человек)","✍️ Записать","🔐 Мой архив","Сохраните знания от ИИ","Не управляется ИИ. Только опыт людей.","Сфера:","Медицина","Инженерия","Бизнес","Психология","Другое","Напишите опыт:","⚠️ Вставлено!","📸 Сделайте скриншот логина и пароля!","Логин:","Пароль:","Подтверждаю, написал без ИИ.","Сохранить в Архив","🔐 Мой Архив","Введите логин и пароль.","Логин:","Пароль:","Открыть Архив","© 2026 NoAiLog.org","Минимум 20 символов!","Введите логин и пароль!","Поставьте галочку!","✅ Сохранено в базу!","❌ Не найдено!"]
+};
+function cl(){L=document.getElementById("ls").value;if(!D[L])L="en";for(let i=0;i<=23;i++)document.getElementById("t"+i).innerText=D[L][i];}
+function st(x){document.getElementById("ws").style.display=x==="w"?"block":"none";document.getElementById("as").style.display=x==="a"?"block":"none";document.getElementById("t1").classList.toggle("active",x==="w");document.getElementById("t2").classList.toggle("active",x==="a");}
+async function sv(){let d=D[L]||D.uz,c=document.getElementById("cat"),ct=c.options[c.selectedIndex].text,tx=document.getElementById("txt").value.trim(),l=document.getElementById("lg").value.trim(),p=document.getElementById("ps").value.trim(),a=document.getElementById("ag").checked;if(tx.length<20)return alert(d[24]);if(!l||!p)return alert(d[25]);if(!a)return alert(d[26]);const{error}=await SB.from("logs").insert([{login:l,password:p,category:ct,content:tx}]);if(error)return alert("Xato: "+error.message);alert(d[27]);document.getElementById("txt").value="";document.getElementById("t12").style.display="none";}
+async function vw(){let d=D[L]||D.uz,l=document.getElementById("clg").value.trim(),p=document.getElementById("cps").value.trim(),o=document.getElementById("res");o.innerHTML="⏳...";const{data,error}=await SB.from("logs").select("*").eq("login",l).eq("password",p);o.innerHTML="";if(error||!data||!data.length)return o.innerHTML=`<p style="color:#f87171;margin-top:10px">${d[28]}</p>`;data.forEach(x=>o.innerHTML+=`<div class="item"><small style="color:#38bdf8">📁 ${x.category} | 📅 ${new Date(x.created_at).toLocaleDateString()}</small><p style="margin-top:5px">${x.content}</p></div>`);}
+</script>
+</body>
+</html>
